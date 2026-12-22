@@ -22,12 +22,12 @@ from test_framework import generic_test
 def count_bits_base(x: int) -> int:
     if x == 0:
         return 0
-    return count_bits(x // 2) + x % 2
+    return count_bits_base(x // 2) + x % 2
 
 def count_bits_recursive(x: int) -> int:
     if x == 0:
         return 0
-    return count_bits(x >> 1) + x % 2
+    return count_bits_recursive(x >> 1) + x % 2
 
 def count_bits_mod(x: int) -> int:
     bits = 0
