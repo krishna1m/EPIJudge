@@ -15,11 +15,19 @@ def parity_recursive(x: int) -> int:
         return 0
     return (parity_recursive(x >> 1) + x & 1) & 1
 
-def parity(x: int) -> int:
+def parity_still_looping(x: int) -> int:
     res = 0
     while x:
         res ^= (x & 1)
         x >>= 1
+    return res
+
+# Kernighan's algorithm
+def parity(x: int) -> int:
+    res = 0
+    while x:
+        res ^= 1
+        x &= (x - 1)
     return res
     
 
